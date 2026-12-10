@@ -630,7 +630,7 @@ def llm_chat_stream(messages, tools=None, temperature=0.6, thinking=True):
 
     # 正文模式：rich可用且为终端时，缓冲到结束一次性Markdown渲染（表格对齐，不污染滚动缓冲）；否则逐块流式输出
     buffer_mode = HAS_RICH and RICH_CONSOLE.is_terminal
-    detector = RepeatSuffixChecker(min_unit_len=400)
+    detector = RepeatSuffixChecker(min_unit_len=1000)
 
     def _reset():
         nonlocal content_parts, reasoning_parts, tool_calls_map, usage
@@ -642,7 +642,7 @@ def llm_chat_stream(messages, tools=None, temperature=0.6, thinking=True):
         role = "assistant"
         is_thinking = False
         had_think = False
-        detector = RepeatSuffixChecker(min_unit_len=400)
+        detector = RepeatSuffixChecker(min_unit_len=1000)
 
     def _emitted():
         # 是否已向用户输出过可见内容（think 是实时输出的；正文在 buffer 模式下尚未输出）
