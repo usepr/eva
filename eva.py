@@ -817,7 +817,7 @@ def save_session(messages):
     session_file = get_session_file()
     with open(session_file, "w", encoding="utf-8") as f:
         json.dump(messages, f, ensure_ascii=False, indent=2)
-    print(f"\n> 会话已保存到：{session_file}")
+    return session_file
 
 def load_session():
     session_file = get_session_file()
@@ -1013,7 +1013,8 @@ def human_loop(user_ask=None, save_after=False, goal=False):
                     messages.append({"role": "user", "content": f"系统提醒！未检测到停止字符串：{GOAL_MARKER}，请继续完成任务"})
 
                 if save_after:
-                    save_session(messages)
+                    session_file = save_session(messages)
+                    print(f"\n> 会话已保存到：{session_file}")
                     release_lock()
                 break
             
@@ -1024,10 +1025,11 @@ def human_loop(user_ask=None, save_after=False, goal=False):
 
             messages.append({"role": "user", "content": clean_input(user_input)})
             agent_single_loop()    
+            save_session(messages)
         except KeyboardInterrupt:
             if not user_ask or save_after:
-                save_session(messages)
-                print("\n已中断" + ("，会话已保存" if (not user_ask or save_after) else ""))
+                session_file = save_session(messages)
+                print(f"\n> 会话已保存到：{session_file}")
                 release_lock()
             else:
                 print("\n已中断")
