@@ -992,7 +992,7 @@ def human_loop(user_ask=None, save_after=False, goal=False):
     GOAL_MARKER = "__TASK_FINISHED__"
     if user_ask:
         if goal:
-            user_ask = f"{user_ask}\n----系统提醒！注意，人类已经离开，这将是一个无人类参与的任务，你需要自行判断任务是否完成。确认任务到达完成状态达到后你需要输出字符串：{GOAL_MARKER}。如果未输出，系统会提示你继续完成任务----"
+            user_ask = f"{user_ask}\n----系统提醒！注意，人类已经离开，这将是一个无人类参与的任务，你需要自行判断任务是否完成。确认任务到达完成状态后你需要输出字符串：{GOAL_MARKER}。如果未输出，系统会提示你继续完成任务----"
         print(f"[-] You: {user_ask}\n")
         messages.append({"role": "user", "content": clean_input(user_ask)})
 
